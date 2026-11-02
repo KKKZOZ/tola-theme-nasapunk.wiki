@@ -1,0 +1,72 @@
+## Files and URLs
+
+Every `.typ` file under `content/posts/` is a post, published at the URL its path suggests: `content/posts/notes/cache.typ` → `/posts/notes/cache/`.
+
+Files under `content/lab/` use the post layout but stay out of the post list, for test pages.
+
+## A post
+
+```typst
+#import "@tola/source:0.0.0": tola-meta
+#import "/utils/ui.typ": callout
+
+#tola-meta((
+  title: "Cache Coherence Notes",
+  date: "2026-10-18",
+  summary: "One line for the post list, search results and link previews.",
+  tags: ("systems", "notes"),
+  series: "Theme Tour",
+))
+
+= First section
+
+#callout(kind: "warning")[Check the cache before trusting latency numbers.]
+```
+
+Headings are `=` for a section and `==` for a subsection; sections are numbered and listed in the table of contents. The [Style Reference](https://kkkzoz.github.io/tola-theme-nasapunk/posts/style-reference/) post shows every element the theme styles, each with its source.
+
+## `tola-meta` fields
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `title` | string | Required. |
+| `date` | `"YYYY-MM-DD"` | Without a date, the file is published but left out of the post list. |
+| `updated` | `"YYYY-MM-DD"` | Date of the last revision: shown under the title, and used by the sitemap and feed. |
+| `summary` | string | Post list, search results, Open Graph. |
+| `tags` | string or array | Shown as chips; collected on `/tags/`. |
+| `weight` | integer | Home page order: lower comes first, posts with equal weight newest first. The default is 100 (0, which Hugo treats as unset, counts as 100 too), so `weight: 1` pins a post to the top and `weight: 200` sinks it. Other listings stay in date order. |
+| `series` | string | Posts with the same name form a series (see below). |
+| `part` | integer | Position in the series: numbered parts come first, in number order, then the rest by date. The numbers need not be consecutive. |
+| `draft` | bool | Drafts are not published; links to them render as plain text. |
+
+## Series
+
+Posts that share a `series` name form a series. Each part gets a series box under the title (part n of m, the parts before and after it, and the full list), and `/series/` lists every series.
+
+- A series needs two parts before the box appears.
+- Parts run oldest first unless numbered with `part`.
+- A leading tag such as `[Tour 01]` is dropped from titles in the box and on `/series/`, which name the series already.
+
+## Math
+
+Write Typst's own math between dollar signs, or LaTeX with `mi` (inline) and `mitex` (display) from `utils/mitex.typ`. Selecting text around a formula and copying it gives LaTeX: a `mi` / `mitex` formula copies as the LaTeX you wrote, and Typst math as equivalent LaTeX rebuilt from the formula. [Tour 06](https://kkkzoz.github.io/tola-theme-nasapunk/posts/math/) has the details.
+
+A few formulas have parts LaTeX has no counterpart for (a `box`, stacked font styles, a matrix `augment`, ...). They copy as `\text{[unsupported formula]}`. While `tola dev` runs, the `math-check` hook lists each one after every rebuild, at its line in the source, and Tola reports the hook as failed:
+
+```text
+error[hook.after_publish]: the `math-check` hook in `build.hooks.after-publish` failed: the command exited with status 1
+ = stderr:
+   6 formulas cannot copy as LaTeX
+
+   warning: formula cannot copy as LaTeX
+      ┌─ content/posts/math.typ:35:1
+      │
+   35 │ $x + #box(stroke: .5pt, inset: 2pt)[$y$]$. Written with `mi` instead, the
+      │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no LaTeX for box
+      │
+      = it copies as \text{[unsupported formula]}
+      = help: write it with `mi` / `mitex` to copy as written
+   ...
+```
+
+The site still builds and updates, and `tola build` skips the check, so a deployment is never held up. On a fresh copy of the theme the report lists six formulas: they are in the example post `content/posts/math.typ` on purpose. Once the example posts are gone, it lists only formulas in your own posts. To make one copy cleanly, rewrite it with `mi` / `mitex`.

@@ -1,0 +1,49 @@
+Components are Typst functions in `utils/`. Import the ones a post uses at its top.
+
+| Module | Provides |
+| --- | --- |
+| `utils/ui.typ` | `callout`, `hint`, `img`, `gallery`, `xref`, `related`, `demo` |
+| `utils/diagram.typ` | `flow`, `diagram`, `timeline` |
+| `utils/cetz.typ` | `cetz` that renders to inline SVG in HTML export |
+| `utils/mitex.typ` | MiTeX's `mi` / `mitex` for LaTeX formulas, which copy as the LaTeX you wrote (Typst's own math copies as equivalent LaTeX) |
+| `utils/figure.typ` | Theme colours and helpers for detailed CeTZ figures: `pill`, `arrow`, `curve-arrow`, `cells`, `seg`, `legend`, ... |
+
+```typst
+#import "/utils/ui.typ": callout, xref
+#import "/utils/diagram.typ": flow, n
+
+#callout(kind: "success")[The build passed.]
+
+#flow(n[Source], [compile], n([HTML], tone: "accent"))
+
+See #xref("cetz-figures") for a full CeTZ example.
+```
+
+## Examples with source
+
+Each Theme Tour post on the live demo shows the Typst source of every example, then what it renders. The source of each post is in `content/posts/`.
+
+| Topic | Post | Source |
+| --- | --- | --- |
+| Callouts, footnotes, series | [Tour 01](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/01-callouts/) | `content/posts/theme-tour/01-callouts.typ` |
+| `flow`, `diagram`, `timeline` | [Tour 02](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/02-diagrams/) | `content/posts/theme-tour/02-diagrams.typ` |
+| Complete CeTZ figures | [Tour 03](https://kkkzoz.github.io/tola-theme-nasapunk/posts/cetz-figures/) | `content/posts/cetz-figures.typ` |
+| Every helper in `utils/figure.typ`, with its signature | [Tour 04](https://kkkzoz.github.io/tola-theme-nasapunk/posts/figure-kit/) | `content/posts/figure-kit.typ` |
+| Typography, lists, callouts, hints, links, images, tables | [Tour 05](https://kkkzoz.github.io/tola-theme-nasapunk/posts/style-reference/) | `content/posts/style-reference.typ` |
+| Math, `mi` / `mitex`, copying as LaTeX | [Tour 06](https://kkkzoz.github.io/tola-theme-nasapunk/posts/math/) | `content/posts/math.typ` |
+
+## Showing source in your own posts
+
+`demo` from `utils/ui.typ` is what the tour uses: it prints a raw block as source, then evaluates the same text below it, so the two cannot drift apart.
+
+````typst
+#import "/utils/ui.typ": callout, demo
+#let demo = demo.with(scope: (callout: callout))
+
+#demo(```typst
+#import "/utils/ui.typ": callout
+#callout(kind: "info")[Shown as source, then rendered.]
+```)
+````
+
+`#import` lines inside the source are shown but not run, because evaluated code cannot read files; pass the names they bring in through `scope`. `fold: true` puts the output first and folds the source under it, for long drawings.
