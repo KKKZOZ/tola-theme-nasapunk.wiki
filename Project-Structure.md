@@ -10,7 +10,7 @@
 ├── utils/                components for posts (see Components)
 ├── assets/
 │   ├── styles/site.css   all styles; colour tokens at the top
-│   ├── scripts/          theme toggle, search, copy buttons, footnotes, zoom, formula line breaks
+│   ├── scripts/          theme toggle, search, copy buttons, footnote and term previews, zoom, formula line breaks
 │   └── webfonts/         IBM Plex Mono and Rajdhani, Latin subsets
 ├── content/
 │   ├── posts/            example posts

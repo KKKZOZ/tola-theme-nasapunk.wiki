@@ -6,7 +6,7 @@ To install it, follow [Quick start](https://github.com/KKKZOZ/tola-theme-nasapun
 | --- | --- |
 | [Configuration](Configuration) | Where each setting lives: site identity, layout, feeds, colours, fonts, search |
 | [Writing Posts](Writing-Posts) | Post files and URLs, `tola-meta` fields, series, drafts, math |
-| [Components](Components) | Callouts, images, cross-post links, diagrams, CeTZ figures and LaTeX math |
+| [Components](Components) | Callouts, terms, images, cross-post links, diagrams, CeTZ figures and LaTeX math |
 | [Deployment](Deployment) | GitHub Pages and other static hosts, sub-path sites |
 | [Project Structure](Project-Structure) | What each file and folder in the theme does |
 

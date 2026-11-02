@@ -2,7 +2,7 @@ Components are Typst functions in `utils/`. Import the ones a post uses at its t
 
 | Module | Provides |
 | --- | --- |
-| `utils/ui.typ` | `callout`, `hint`, `img`, `gallery`, `xref`, `related`, `demo` |
+| `utils/ui.typ` | `callout`, `hint`, `term`, `img`, `gallery`, `xref`, `related`, `demo` |
 | `utils/diagram.typ` | `flow`, `diagram`, `timeline` |
 | `utils/cetz.typ` | `cetz` that renders to inline SVG in HTML export |
 | `utils/mitex.typ` | MiTeX's `mi` / `mitex` for LaTeX formulas, which copy as the LaTeX you wrote (Typst's own math copies as equivalent LaTeX) |
@@ -19,13 +19,34 @@ Components are Typst functions in `utils/`. Import the ones a post uses at its t
 See #xref("cetz-figures") for a full CeTZ example.
 ```
 
+## Terms
+
+`term` explains a word the reader may not know. Give the definition where the word first appears; the word gets a dotted underline, hovering it previews the definition, and the post ends with a "Terms" list after its notes. On touch screens the word links to that list.
+
+```typst
+#import "/utils/ui.typ": term
+
+Nodes join one #term("InfiniBand")[A lossless network standard with RDMA built in.] fabric.
+Later, #term("InfiniBand") alone links to the same entry.
+
+#term(
+  "telemetry",
+  image: "/assets/images/telemetry.png",
+  alt: "Telemetry curves",
+  credit: [Photo: author, CC BY 4.0],
+)[Measurements a spacecraft sends home.]
+```
+
+- `image` shows a site-absolute picture above the definition; `credit` adds an attribution under it, as CC BY and similar licences ask.
+- A term used without a definition anywhere on the page, or defined twice, fails the build.
+
 ## Examples with source
 
 Each Theme Tour post on the live demo shows the Typst source of every example, then what it renders. The source of each post is in `content/posts/`.
 
 | Topic | Post | Source |
 | --- | --- | --- |
-| Callouts, footnotes, series | [Tour 01](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/01-callouts/) | `content/posts/theme-tour/01-callouts.typ` |
+| Callouts, hints, footnotes, terms, series | [Tour 01](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/01-callouts/) | `content/posts/theme-tour/01-callouts.typ` |
 | `flow`, `diagram`, `timeline` | [Tour 02](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/02-diagrams/) | `content/posts/theme-tour/02-diagrams.typ` |
 | Complete CeTZ figures | [Tour 03](https://kkkzoz.github.io/tola-theme-nasapunk/posts/cetz-figures/) | `content/posts/cetz-figures.typ` |
 | Every helper in `utils/figure.typ`, with its signature | [Tour 04](https://kkkzoz.github.io/tola-theme-nasapunk/posts/figure-kit/) | `content/posts/figure-kit.typ` |
