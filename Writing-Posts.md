@@ -49,7 +49,7 @@ Posts that share a `series` name form a series. Each part gets a series box unde
 
 ## Math
 
-Write Typst's own math between dollar signs, or LaTeX with `mi` (inline) and `mitex` (display) from `utils/mitex.typ`. Selecting text around a formula and copying it gives LaTeX: a `mi` / `mitex` formula copies as the LaTeX you wrote, and Typst math as equivalent LaTeX rebuilt from the formula. [Tour 06](https://kkkzoz.github.io/tola-theme-nasapunk/posts/math/) has the details.
+Write Typst's own math between dollar signs, or LaTeX with `mi` (inline) and `mitex` (display) from `utils/mitex.typ`. Selecting text around a formula and copying it gives LaTeX: a `mi` / `mitex` formula copies as the LaTeX you wrote, and Typst math as equivalent LaTeX rebuilt from the formula. [Tour 05](https://kkkzoz.github.io/tola-theme-nasapunk/posts/math/) has the details.
 
 A few formulas have parts LaTeX has no counterpart for (a `box`, stacked font styles, a matrix `augment`, ...). They copy as `\text{[unsupported formula]}`. While `tola dev` runs, the `math-check` hook lists each one after every rebuild, at its line in the source, and Tola reports the hook as failed:
 

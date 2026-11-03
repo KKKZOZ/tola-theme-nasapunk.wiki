@@ -2,8 +2,8 @@ Components are Typst functions in `utils/`. Import the ones a post uses at its t
 
 | Module | Provides |
 | --- | --- |
-| `utils/ui.typ` | `callout`, `hint`, `term`, `img`, `gallery`, `xref`, `related`, `demo` |
-| `utils/diagram.typ` | `flow`, `diagram`, `timeline` |
+| `utils/ui.typ` | `callout`, `hint`, `fold`, `term`, `img`, `gallery`, `xref`, `related`, `demo` |
+| `utils/diagram.typ` | `flow`, `flows`, `diagram`, `timeline` |
 | `utils/cetz.typ` | `cetz` that renders to inline SVG in HTML export |
 | `utils/mitex.typ` | MiTeX's `mi` / `mitex` for LaTeX formulas, which copy as the LaTeX you wrote (Typst's own math copies as equivalent LaTeX) |
 | `utils/figure.typ` | Theme colours and helpers for detailed CeTZ figures: `pill`, `arrow`, `curve-arrow`, `cells`, `seg`, `legend`, ... |
@@ -17,6 +17,20 @@ Components are Typst functions in `utils/`. Import the ones a post uses at its t
 #flow(n[Source], [compile], n([HTML], tone: "accent"))
 
 See #xref("cetz-figures") for a full CeTZ example.
+```
+
+## Folds
+
+`fold` shuts a panel under its title, for an answer, a long listing or a detail most readers skip. Clicking the title opens it. `title` defaults to `Details`; `open: true` starts it unfolded.
+
+```typst
+#import "/utils/ui.typ": fold
+
+#fold(title: [Show the answer])[It is 42.]
+
+#fold(title: [Full config], open: true)[
+  ...
+]
 ```
 
 ## Terms
@@ -46,12 +60,11 @@ Each Theme Tour post on the live demo shows the Typst source of every example, t
 
 | Topic | Post | Source |
 | --- | --- | --- |
-| Callouts, hints, footnotes, terms, series | [Tour 01](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/01-callouts/) | `content/posts/theme-tour/01-callouts.typ` |
-| `flow`, `diagram`, `timeline` | [Tour 02](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/02-diagrams/) | `content/posts/theme-tour/02-diagrams.typ` |
-| Complete CeTZ figures | [Tour 03](https://kkkzoz.github.io/tola-theme-nasapunk/posts/cetz-figures/) | `content/posts/cetz-figures.typ` |
-| Every helper in `utils/figure.typ`, with its signature | [Tour 04](https://kkkzoz.github.io/tola-theme-nasapunk/posts/figure-kit/) | `content/posts/figure-kit.typ` |
-| Typography, lists, callouts, hints, links, images, tables | [Tour 05](https://kkkzoz.github.io/tola-theme-nasapunk/posts/style-reference/) | `content/posts/style-reference.typ` |
-| Math, `mi` / `mitex`, copying as LaTeX | [Tour 06](https://kkkzoz.github.io/tola-theme-nasapunk/posts/math/) | `content/posts/math.typ` |
+| Callouts, hints, folds, footnotes, terms, series | [Tour 01](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/01-callouts/) | `content/posts/theme-tour/01-callouts.typ` |
+| `flow`, `flows`, `diagram` with routed edges and notes, `timeline`, with signatures | [Tour 02](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/02-diagrams/) | `content/posts/theme-tour/02-diagrams.typ` |
+| Complete CeTZ figures, and every helper in `utils/figure.typ` with its signature | [Tour 03](https://kkkzoz.github.io/tola-theme-nasapunk/posts/cetz-figures/) | `content/posts/cetz-figures.typ` |
+| Typography, lists, callouts, hints, links, images, tables | [Tour 04](https://kkkzoz.github.io/tola-theme-nasapunk/posts/style-reference/) | `content/posts/style-reference.typ` |
+| Math, `mi` / `mitex`, copying as LaTeX | [Tour 05](https://kkkzoz.github.io/tola-theme-nasapunk/posts/math/) | `content/posts/math.typ` |
 
 ## Showing source in your own posts
 
