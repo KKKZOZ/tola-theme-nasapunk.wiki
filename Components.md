@@ -2,7 +2,7 @@ Components are Typst functions in `utils/`. Import the ones a post uses at its t
 
 | Module | Provides |
 | --- | --- |
-| `utils/ui.typ` | `callout`, `hint`, `fold`, `term`, `img`, `gallery`, `xref`, `related`, `demo` |
+| `utils/ui.typ` | `callout`, `hint`, `fold`, `term`, `img`, `gallery`, `cols`, `xref`, `related`, `demo` |
 | `utils/diagram.typ` | `flow`, `flows`, `diagram`, `timeline` |
 | `utils/cetz.typ` | `cetz` that renders to inline SVG in HTML export |
 | `utils/mitex.typ` | MiTeX's `mi` / `mitex` for LaTeX formulas, which copy as the LaTeX you wrote (Typst's own math copies as equivalent LaTeX) |
@@ -32,6 +32,32 @@ See #xref("03-cetz-figures") for a full CeTZ example.
   ...
 ]
 ```
+
+## Columns
+
+`cols` sets blocks side by side, such as two versions of the same code, and stacks them on screens 600px wide or less. Write each block as a trailing `[...]`.
+
+````typst
+#import "/utils/ui.typ": cols
+
+#cols(labels: ([Loop], [Built-in]))[
+  ```python
+  out = set()
+  for m in masks:
+      out |= m
+  ```
+][
+  ```python
+  out = set().union(*masks)
+  ```
+]
+
+#cols(columns: 2)[A][B][C][D]
+````
+
+- `labels` puts one label above each block, in order; `none` in its place leaves that block unlabelled. A different number of labels and blocks fails the build.
+- `columns` is how many blocks fit in a row; by default every block shares one row.
+- For images, use `gallery`, which is a numbered figure with a caption.
 
 ## Terms
 
@@ -63,7 +89,7 @@ Each Theme Tour post on the live demo shows the Typst source of every example, t
 | Callouts, hints, folds, footnotes, terms, series | [Tour 01](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/01-callouts/) | `content/posts/theme-tour/01-callouts.typ` |
 | `flow`, `flows`, `diagram` with routed edges and notes, `timeline`, with signatures | [Tour 02](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/02-diagrams/) | `content/posts/theme-tour/02-diagrams.typ` |
 | Complete CeTZ figures, and every helper in `utils/figure.typ` with its signature | [Tour 03](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/03-cetz-figures/) | `content/posts/theme-tour/03-cetz-figures.typ` |
-| Typography, lists, callouts, hints, links, images, tables | [Tour 04](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/04-style-reference/) | `content/posts/theme-tour/04-style-reference.typ` |
+| Typography, lists, callouts, hints, columns, links, images, tables | [Tour 04](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/04-style-reference/) | `content/posts/theme-tour/04-style-reference.typ` |
 | Math, `mi` / `mitex`, copying as LaTeX | [Tour 05](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/05-math/) | `content/posts/theme-tour/05-math.typ` |
 
 ## Showing source in your own posts
