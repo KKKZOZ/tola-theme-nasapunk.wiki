@@ -19,8 +19,14 @@ Most settings live in two files: `tola.toml` for what Tola itself has a key for,
 | Posts per home page (older ones on `/page/2/`, `/page/3/`, …) | `templates/pages.typ` → `shown` |
 | Heading levels in the table of contents | `templates/post.typ` → `toc-depth` |
 | Posts in the RSS feed; full text or summaries | `templates/feeds.typ` → `feed-size`, `full-text` |
-| Colours | tokens at the top of `assets/styles/site.css`, mirrored by `palette` in `templates/base.typ` |
+| Colours, day and night (pages, figures and the preview image) | `templates/colors.typ` → `colors` (see [Colours](#colours)) |
 | Search language | `scripts/search-index.mjs` → `forceLanguage` |
+
+## Colours
+
+Every colour the theme uses is one entry in `templates/colors.typ`: a name with its day and night values, `ink: (rgb("#222a2d"), rgb("#dde2dc"))`, or a single colour for both themes. Change a value there and the pages, the figures and the preview image all follow.
+
+Each entry becomes a CSS custom property, `--ink`, which `assets/styles/site.css` uses, and `palette.ink` in Typst for drawings. Figures, diagrams and math are inline SVG drawn in the day colours; every page maps each day value back to its night value, so a drawing follows the day / night switch without a dark version. A colour of your own in a figure keeps its value in both themes until you add it to `colors` with a night value.
 
 ## Search language
 
