@@ -16,7 +16,7 @@ Components are Typst functions in `utils/`. Import the ones a post uses at its t
 
 #flow(n[Source], [compile], n([HTML], tone: "accent"))
 
-See #xref("cetz-figures") for a full CeTZ example.
+See #xref("03-cetz-figures") for a full CeTZ example.
 ```
 
 ## Folds
@@ -62,9 +62,9 @@ Each Theme Tour post on the live demo shows the Typst source of every example, t
 | --- | --- | --- |
 | Callouts, hints, folds, footnotes, terms, series | [Tour 01](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/01-callouts/) | `content/posts/theme-tour/01-callouts.typ` |
 | `flow`, `flows`, `diagram` with routed edges and notes, `timeline`, with signatures | [Tour 02](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/02-diagrams/) | `content/posts/theme-tour/02-diagrams.typ` |
-| Complete CeTZ figures, and every helper in `utils/figure.typ` with its signature | [Tour 03](https://kkkzoz.github.io/tola-theme-nasapunk/posts/cetz-figures/) | `content/posts/cetz-figures.typ` |
-| Typography, lists, callouts, hints, links, images, tables | [Tour 04](https://kkkzoz.github.io/tola-theme-nasapunk/posts/style-reference/) | `content/posts/style-reference.typ` |
-| Math, `mi` / `mitex`, copying as LaTeX | [Tour 05](https://kkkzoz.github.io/tola-theme-nasapunk/posts/math/) | `content/posts/math.typ` |
+| Complete CeTZ figures, and every helper in `utils/figure.typ` with its signature | [Tour 03](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/03-cetz-figures/) | `content/posts/theme-tour/03-cetz-figures.typ` |
+| Typography, lists, callouts, hints, links, images, tables | [Tour 04](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/04-style-reference/) | `content/posts/theme-tour/04-style-reference.typ` |
+| Math, `mi` / `mitex`, copying as LaTeX | [Tour 05](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/05-math/) | `content/posts/theme-tour/05-math.typ` |
 
 ## Showing source in your own posts
 

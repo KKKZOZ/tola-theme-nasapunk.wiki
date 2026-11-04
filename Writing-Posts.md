@@ -23,7 +23,7 @@ Files under `content/lab/` use the post layout but stay out of the post list, fo
 #callout(kind: "warning")[Check the cache before trusting latency numbers.]
 ```
 
-Headings are `=` for a section and `==` for a subsection; sections are numbered and listed in the table of contents. The [Style Reference](https://kkkzoz.github.io/tola-theme-nasapunk/posts/style-reference/) post shows every element the theme styles, each with its source.
+Headings are `=` for a section and `==` for a subsection; sections are numbered and listed in the table of contents. The [Style Reference](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/04-style-reference/) post shows every element the theme styles, each with its source.
 
 ## `tola-meta` fields
 
@@ -49,7 +49,7 @@ Posts that share a `series` name form a series. Each part gets a series box unde
 
 ## Math
 
-Write Typst's own math between dollar signs, or LaTeX with `mi` (inline) and `mitex` (display) from `utils/mitex.typ`. Selecting text around a formula and copying it gives LaTeX: a `mi` / `mitex` formula copies as the LaTeX you wrote, and Typst math as equivalent LaTeX rebuilt from the formula. [Tour 05](https://kkkzoz.github.io/tola-theme-nasapunk/posts/math/) has the details.
+Write Typst's own math between dollar signs, or LaTeX with `mi` (inline) and `mitex` (display) from `utils/mitex.typ`. Selecting text around a formula and copying it gives LaTeX: a `mi` / `mitex` formula copies as the LaTeX you wrote, and Typst math as equivalent LaTeX rebuilt from the formula. [Tour 05](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/05-math/) has the details.
 
 A few formulas have parts LaTeX has no counterpart for (a `box`, stacked font styles, a matrix `augment`, ...). They copy as `\text{[unsupported formula]}`. While `tola dev` runs, the `math-check` hook lists each one after every rebuild, at its line in the source, and Tola reports the hook as failed:
 
@@ -59,7 +59,7 @@ error[hook.after_publish]: the `math-check` hook in `build.hooks.after-publish` 
    6 formulas cannot copy as LaTeX
 
    warning: formula cannot copy as LaTeX
-      ┌─ content/posts/math.typ:35:1
+      ┌─ content/posts/theme-tour/05-math.typ:35:1
       │
    35 │ $x + #box(stroke: .5pt, inset: 2pt)[$y$]$. Written with `mi` instead, the
       │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no LaTeX for box
@@ -69,4 +69,4 @@ error[hook.after_publish]: the `math-check` hook in `build.hooks.after-publish` 
    ...
 ```
 
-The site still builds and updates, and `tola build` skips the check, so a deployment is never held up. On a fresh copy of the theme the report lists six formulas: they are in the example post `content/posts/math.typ` on purpose. Once the example posts are gone, it lists only formulas in your own posts. To make one copy cleanly, rewrite it with `mi` / `mitex`.
+The site still builds and updates, and `tola build` skips the check, so a deployment is never held up. On a fresh copy of the theme the report lists six formulas: they are in the example post `content/posts/theme-tour/05-math.typ` on purpose. Once the example posts are gone, it lists only formulas in your own posts. To make one copy cleanly, rewrite it with `mi` / `mitex`.
