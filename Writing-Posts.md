@@ -34,6 +34,7 @@ Headings are `=` for a section and `==` for a subsection; sections are numbered 
 | `updated` | `"YYYY-MM-DD"` | Date of the last revision: shown under the title, and used by the sitemap and feed. |
 | `summary` | string | Post list, search results, Open Graph. |
 | `tags` | string or array | Shown as chips; collected on `/tags/`. |
+| `image` | string | Preview image when the post is shared, in place of the one `social-image` gives (see [Configuration](Configuration#preview-images)): a file under `assets/` (`"/assets/images/cover.png"`) or an absolute URL. A missing file fails the build. |
 | `weight` | integer | Home page order: lower comes first, posts with equal weight newest first. The default is 100 (0, which Hugo treats as unset, counts as 100 too), so `weight: 1` pins a post to the top and `weight: 200` sinks it. Other listings stay in date order. |
 | `series` | string | Posts with the same name form a series (see below). |
 | `part` | integer | Position in the series: numbered parts come first, in number order, then the rest by date. The numbers need not be consecutive. |

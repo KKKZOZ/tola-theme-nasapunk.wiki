@@ -1,13 +1,13 @@
 ```
+├── config.typ            your settings that tola.toml has no key for
 ├── site.typ              site program: emits every page
 ├── tola.toml             site settings
 ├── typst-fonts/          IBM Plex Mono and Rajdhani for figures
 ├── scripts/              build hooks: search index (Pagefind), formula check in tola dev; test runner
 ├── templates/            layouts, header and footer, listings
-│   ├── config.typ        settings tola.toml has no key for
 │   ├── colors.typ        every colour, by day and by night
 │   ├── feeds.typ         RSS feed, sitemap and robots.txt
-│   └── social.typ        preview image for shared links
+│   └── social.typ        preview images for shared links: the site's and each post's
 ├── utils/                components for posts (see Components)
 ├── assets/
 │   ├── styles/site.css   all styles, print included; colours come from templates/colors.typ
@@ -20,4 +20,4 @@
 └── .github/workflows/    build check, tests and GitHub Pages deployment
 ```
 
-See [Components](Components) for what each module in `utils/` provides, and [Configuration](Configuration) for the settings in `templates/`.
+See [Components](Components) for what each module in `utils/` provides, and [Configuration](Configuration) for the settings in `tola.toml` and `config.typ`. Those two files and `content/` are yours; the rest is the theme, which a newer release replaces.

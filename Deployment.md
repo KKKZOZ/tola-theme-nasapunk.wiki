@@ -5,7 +5,7 @@
 The repository ships `.github/workflows/deploy.yml`, which publishes the live demo. In your copy:
 
 1. Set **Settings → Pages → Source** to **GitHub Actions**.
-2. Delete the `if:` line in `deploy.yml`; it keeps template copies from deploying before they opt in.
+2. Add a repository variable `DEPLOY_PAGES` with the value `true` (**Settings → Secrets and variables → Actions → Variables**). Until then, the workflow skips copies of the template, so they do not deploy before they opt in.
 3. Push to `main`.
 
 The workflow asks GitHub for the site's address and passes it to `tola build`, so the same file works for a user site (`https://<user>.github.io/`) and a project site (`https://<user>.github.io/<repo>/`).
