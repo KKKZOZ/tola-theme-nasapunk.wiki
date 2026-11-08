@@ -57,17 +57,22 @@ A few formulas have parts LaTeX has no counterpart for (a `box`, stacked font st
 ```text
 error[hook.after_publish]: the `math-check` hook in `build.hooks.after-publish` failed: the command exited with status 1
  = stderr:
-   6 formulas cannot copy as LaTeX
+   1 formula cannot copy as LaTeX
 
    warning: formula cannot copy as LaTeX
-      ┌─ content/posts/theme-tour/05-math.typ:35:1
+      ┌─ content/posts/my-post.typ:12:1
       │
-   35 │ $x + #box(stroke: .5pt, inset: 2pt)[$y$]$. Written with `mi` instead, the
+   12 │ $x + #box(stroke: .5pt, inset: 2pt)[$y$]$, boxed.
       │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no LaTeX for box
       │
       = it copies as \text{[unsupported formula]}
-      = help: write it with `mi` / `mitex` to copy as written
-   ...
+      = help: write it with `mi` / `mitex` to copy as written, or put `// math-check: ignore` in the source to leave the page out
 ```
 
-The site still builds and updates, and `tola build` skips the check, so a deployment is never held up. On a fresh copy of the theme the report lists six formulas: they are in the example post `content/posts/theme-tour/05-math.typ` on purpose. Once the example posts are gone, it lists only formulas in your own posts. To make one copy cleanly, rewrite it with `mi` / `mitex`.
+The site still builds and updates, and `tola build` skips the check, so a deployment is never held up. To make a formula copy cleanly, rewrite it with `mi` / `mitex`. A post that shows such formulas on purpose, as the example post `content/posts/theme-tour/05-math.typ` does, opts out with a line of its own anywhere in the source:
+
+```typst
+// math-check: ignore
+```
+
+The report finds each formula's line even where the page and the source differ: formulas rendered by `demo` or `eval`, in footnotes and terms, or in headings (reported once, not again for the table of contents).
