@@ -11,7 +11,7 @@
 ├── utils/                components for posts (see Components)
 ├── assets/
 │   ├── styles/site.css   all styles, print included; colours come from templates/colors.typ
-│   ├── scripts/          theme toggle, search, copy buttons, footnote and term previews, zoom, formula line breaks, print set-up
+│   ├── scripts/          theme toggle, search, keyboard palette, copy buttons, footnote and term previews, zoom, formula line breaks, print set-up
 │   └── webfonts/         IBM Plex Mono and Rajdhani, Latin subsets
 ├── content/
 │   ├── posts/            example posts

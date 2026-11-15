@@ -3,6 +3,7 @@
 - [Configuration](Configuration)
 - [Writing Posts](Writing-Posts)
 - [Components](Components)
+- [Keyboard Shortcuts](Keyboard-Shortcuts)
 - [Deployment](Deployment)
 - [Project Structure](Project-Structure)
 
