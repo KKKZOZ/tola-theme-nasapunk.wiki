@@ -23,7 +23,7 @@ Files under `content/lab/` use the post layout but stay out of the post list, fo
 #callout(kind: "warning")[Check the cache before trusting latency numbers.]
 ```
 
-Headings are `=` for a section and `==` for a subsection; sections are numbered and listed in the table of contents. The [Style Reference](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/04-style-reference/) post shows every element the theme styles, each with its source.
+Headings are `=` for a section and `==` for a subsection; sections are numbered and listed in the table of contents, with the figures and tables that have a caption under them. The [Style Reference](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/04-style-reference/) post shows every element the theme styles, each with its source.
 
 ## `tola-meta` fields
 
@@ -76,3 +76,9 @@ The site still builds and updates, and `tola build` skips the check, so a deploy
 ```
 
 The report finds each formula's line even where the page and the source differ: formulas rendered by `demo` or `eval`, in footnotes and terms, or in headings (reported once, not again for the table of contents).
+
+## What a post gets by itself
+
+- **A document number**, `TN-007`, by publication order (`doc-prefix` in `config.typ`). The `Cite` button beside it copies the post as a one-line citation; the command palette also copies it as BibTeX, where a numbered post is a `@techreport` of the site.
+- **Referenced by**: under its text, a post lists the posts that link to it with `xref`, `related` or a link that starts with `/`. Relative links are not counted.
+- **Figures / tables**: under the table of contents, every figure and table that has a caption. Each is reachable at `#figure-2` or `#table-1`, label or not.
