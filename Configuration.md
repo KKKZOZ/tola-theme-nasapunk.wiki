@@ -15,6 +15,7 @@ Your settings live in two files at the site root: `tola.toml` for what Tola itse
 | Width of the text column (header, listings and posts) | `config.typ` → `content-width` |
 | Posts per home page (older ones on `/page/2/`, `/page/3/`, …) | `config.typ` → `posts-per-page` |
 | Heading levels in the table of contents | `config.typ` → `toc-depth` |
+| Citation style of references | `config.typ` → `bibliography-style` (`"ieee"` by default; any numbered style Typst knows, or the path of a CSL file) |
 | Posts in the RSS feed; full text or summaries | `config.typ` → `feed-size`, `feed-full-text` |
 | Preview image for shared links: drawn (`auto`), your own file, or none | `config.typ` → `social-image` (see [Preview images](#preview-images)) |
 | Code colours, day and night (any `@tola/code` theme) | `config.typ` → `code-theme`, `code-dark-theme` |

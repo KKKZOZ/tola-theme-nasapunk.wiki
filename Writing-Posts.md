@@ -77,6 +77,21 @@ The site still builds and updates, and `tola build` skips the check, so a deploy
 
 The report finds each formula's line even where the page and the source differ: formulas rendered by `demo` or `eval`, in footnotes and terms, or in headings (reported once, not again for the table of contents).
 
+## References
+
+A post cites works with Typst's own bibliography. Keep them in a `.bib` file (or a Hayagriva `.yml`) beside the post, cite with `@key`, and end the post with `#bibliography`:
+
+```typst
+Information can be measured @shannon1948, and so can the cost of an algorithm @knuth1997[ch. 1].
+
+#bibliography("refs.bib")
+```
+
+- A citation shows as `[1]` and links to its work in the "References" list under the text; hovering it shows the work. The number in the list leads back to the first citation.
+- `#cite(<key>, form: "prose")` names the author in the sentence: "C. E. Shannon [1]".
+- Numbers start at 1 on every page. `bibliography-style` in `config.typ` sets the style for the whole site.
+- `#bibliography(full: true)`, which lists works the text does not cite, is not supported: it throws off the numbers of the pages after it.
+
 ## What a post gets by itself
 
 - **A document number**, `TN-007`, by publication order (`doc-prefix` in `config.typ`). The `Cite` button beside it copies the post as a one-line citation; the command palette also copies it as BibTeX, where a numbered post is a `@techreport` of the site.
