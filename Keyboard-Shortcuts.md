@@ -37,9 +37,9 @@ These work with no palette open and the cursor outside a text box.
 
 ## Changing it
 
-The palette is `assets/scripts/palette.js`, loaded on every page from `scripts` in `templates/layout.typ`; its styles are the `.palette` rules in `assets/styles/site.css`.
+The palette is `theme/assets/scripts/palette.js`, loaded on every page from `scripts` in `theme/templates/layout.typ`; its styles are the `.palette` rules in `theme/assets/styles/site.css`. With the theme installed as a module, swap in your own copy of the script with `[modules.nasapunk.assets.replace]` (see [Configuration](Configuration#replacing-theme-files)); removing the keycap or the palette means editing the theme, in a local copy.
 
 - **Add a command**: push an entry in `commands()`: `{ title, hint, href }` for a link, or `{ title, hint, run }` for an action.
 - **Change the keys**: edit the `keydown` listener at the end of the file, and the `keys()` list the `?` palette shows.
-- **Remove the keycap**: delete the `palette-mark` button in `site-header` (`templates/layout.typ`).
+- **Remove the keycap**: delete the `palette-mark` button in `site-header` (`theme/templates/layout.typ`).
 - **Remove the palette**: drop `"palette.js"` from `scripts`, and the keycap with it.

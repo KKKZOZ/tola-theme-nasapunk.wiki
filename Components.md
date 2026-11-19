@@ -1,16 +1,15 @@
-Components are Typst functions in `utils/`. Import the ones a post uses at its top.
+Components are Typst functions the theme exports from `@tola-modules/nasapunk:0.0.0` (the alias your `tola.toml` gives the theme; `nasapunk` in these examples). Import the ones a post uses at its top. Their source is in the theme's `utils/`, grouped as below.
 
-| Module | Provides |
+| Source | Provides |
 | --- | --- |
 | `utils/ui.typ` | `callout`, `hint`, `fold`, `term`, `img`, `gallery`, `cols`, `xref`, `related`, `demo` |
-| `utils/diagram.typ` | `flow`, `flows`, `diagram`, `timeline` |
-| `utils/cetz.typ` | `cetz` that renders to inline SVG in HTML export |
+| `utils/diagram.typ` | `flow`, `flows`, `n`, `diagram`, `node`, `edge`, `note`, `divider`, `timeline` |
+| `utils/cetz.typ` | `cetz`, CeTZ that renders to inline SVG in HTML export |
 | `utils/mitex.typ` | MiTeX's `mi` / `mitex` for LaTeX formulas, which copy as the LaTeX you wrote (Typst's own math copies as equivalent LaTeX) |
-| `utils/figure.typ` | Theme colours and helpers for detailed CeTZ figures: `pill`, `arrow`, `curve-arrow`, `cells`, `seg`, `legend`, ... |
+| `utils/figure.typ` | Theme colours and helpers for detailed CeTZ figures: `pill`, `arrow`, `curve-arrow`, `cells`, `seg`, `legend`, ...; `palette`, the theme colours by name |
 
 ```typst
-#import "/utils/ui.typ": callout, xref
-#import "/utils/diagram.typ": flow, n
+#import "@tola-modules/nasapunk:0.0.0": callout, flow, n, xref
 
 #callout(kind: "success")[The build passed.]
 
@@ -24,7 +23,7 @@ See #xref("03-cetz-figures") for a full CeTZ example.
 `fold` shuts a panel under its title, for an answer, a long listing or a detail most readers skip. Clicking the title opens it. `title` defaults to `Details`; `open: true` starts it unfolded.
 
 ```typst
-#import "/utils/ui.typ": fold
+#import "@tola-modules/nasapunk:0.0.0": fold
 
 #fold(title: [Show the answer])[It is 42.]
 
@@ -38,7 +37,7 @@ See #xref("03-cetz-figures") for a full CeTZ example.
 `cols` sets blocks side by side, such as two versions of the same code, and stacks them on screens 600px wide or less. Write each block as a trailing `[...]`.
 
 ````typst
-#import "/utils/ui.typ": cols
+#import "@tola-modules/nasapunk:0.0.0": cols
 
 #cols(labels: ([Loop], [Built-in]))[
   ```python
@@ -64,7 +63,7 @@ See #xref("03-cetz-figures") for a full CeTZ example.
 `term` explains a word the reader may not know. Give the definition where the word first appears; the word gets a dotted underline, hovering it previews the definition, and the post ends with a "Terms" list after its notes. On touch screens the word links to that list.
 
 ```typst
-#import "/utils/ui.typ": term
+#import "@tola-modules/nasapunk:0.0.0": term
 
 Nodes join one #term("InfiniBand")[A lossless network standard with RDMA built in.] fabric.
 Later, #term("InfiniBand") alone links to the same entry.
@@ -88,20 +87,20 @@ Each Theme Tour post on the live demo shows the Typst source of every example, t
 | --- | --- | --- |
 | Callouts, hints, folds, footnotes, terms, series | [Tour 01](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/01-callouts/) | `content/posts/theme-tour/01-callouts.typ` |
 | `flow`, `flows`, `diagram` with routed edges and notes, `timeline`, with signatures | [Tour 02](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/02-diagrams/) | `content/posts/theme-tour/02-diagrams.typ` |
-| Complete CeTZ figures, and every helper in `utils/figure.typ` with its signature | [Tour 03](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/03-cetz-figures/) | `content/posts/theme-tour/03-cetz-figures.typ` |
+| Complete CeTZ figures, and every figure helper with its signature | [Tour 03](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/03-cetz-figures/) | `content/posts/theme-tour/03-cetz-figures.typ` |
 | Typography, lists, callouts, hints, columns, links, images, tables | [Tour 04](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/04-style-reference/) | `content/posts/theme-tour/04-style-reference.typ` |
 | Math, `mi` / `mitex`, copying as LaTeX | [Tour 05](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/05-math/) | `content/posts/theme-tour/05-math.typ` |
 
 ## Showing source in your own posts
 
-`demo` from `utils/ui.typ` is what the tour uses: it prints a raw block as source, then evaluates the same text below it, so the two cannot drift apart.
+`demo` is what the tour uses: it prints a raw block as source, then evaluates the same text below it, so the two cannot drift apart.
 
 ````typst
-#import "/utils/ui.typ": callout, demo
+#import "@tola-modules/nasapunk:0.0.0": callout, demo
 #let demo = demo.with(scope: (callout: callout))
 
 #demo(```typst
-#import "/utils/ui.typ": callout
+#import "@tola-modules/nasapunk:0.0.0": callout
 #callout(kind: "info")[Shown as source, then rendered.]
 ```)
 ````

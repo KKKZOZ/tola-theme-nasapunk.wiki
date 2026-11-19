@@ -8,7 +8,7 @@ Files under `content/lab/` use the post layout but stay out of the post list, fo
 
 ```typst
 #import "@tola/source:0.0.0": tola-meta
-#import "/utils/ui.typ": callout
+#import "@tola-modules/nasapunk:0.0.0": callout
 
 #tola-meta((
   title: "Cache Coherence Notes",
@@ -34,7 +34,7 @@ Headings are `=` for a section and `==` for a subsection; sections are numbered 
 | `updated` | `"YYYY-MM-DD"` | Date of the last revision: shown under the title, and used by the sitemap and feed. |
 | `summary` | string | Post list, search results, Open Graph. |
 | `tags` | string or array | Shown as chips; collected on `/tags/`. |
-| `image` | string | Preview image when the post is shared, in place of the one `social-image` gives (see [Configuration](Configuration#preview-images)): a file under `assets/` (`"/assets/images/cover.png"`) or an absolute URL. A missing file fails the build. |
+| `image` | string | Preview image when the post is shared, in place of the one `social-image` gives (see [Configuration](Configuration#preview-images)): a file your site publishes from `assets/` (`"/assets/images/cover.png"`) or an absolute URL. A missing file fails the build. |
 | `weight` | integer | Home page order: lower comes first, posts with equal weight newest first. The default is 100 (0, which Hugo treats as unset, counts as 100 too), so `weight: 1` pins a post to the top and `weight: 200` sinks it. Other listings stay in date order. |
 | `series` | string | Posts with the same name form a series (see below). |
 | `part` | integer | Position in the series: numbered parts come first, in number order, then the rest by date. The numbers need not be consecutive. |
@@ -50,26 +50,22 @@ Posts that share a `series` name form a series. Each part gets a series box unde
 
 ## Math
 
-Write Typst's own math between dollar signs, or LaTeX with `mi` (inline) and `mitex` (display) from `utils/mitex.typ`. Selecting text around a formula and copying it gives LaTeX: a `mi` / `mitex` formula copies as the LaTeX you wrote, and Typst math as equivalent LaTeX rebuilt from the formula. [Tour 05](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/05-math/) has the details.
+Write Typst's own math between dollar signs, or LaTeX with `mi` (inline) and `mitex` (display), both exported by the theme. Selecting text around a formula and copying it gives LaTeX: a `mi` / `mitex` formula copies as the LaTeX you wrote, and Typst math as equivalent LaTeX rebuilt from the formula. [Tour 05](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/05-math/) has the details.
 
-A few formulas have parts LaTeX has no counterpart for (a `box`, stacked font styles, a matrix `augment`, ...). They copy as `\text{[unsupported formula]}`. While `tola dev` runs, the `math-check` hook lists each one after every rebuild, at its line in the source, and Tola reports the hook as failed:
+A few formulas have parts LaTeX has no counterpart for (a `box`, stacked font styles, a matrix `augment`, ...). They copy as `\text{[unsupported formula]}`. While `tola dev` runs, the `math-check` hook lists each one as a warning after every rebuild, at its line in the source:
 
 ```text
-error[hook.after_publish]: the `math-check` hook in `build.hooks.after-publish` failed: the command exited with status 1
- = stderr:
-   1 formula cannot copy as LaTeX
-
-   warning: formula cannot copy as LaTeX
-      ┌─ content/posts/my-post.typ:12:1
-      │
-   12 │ $x + #box(stroke: .5pt, inset: 2pt)[$y$]$, boxed.
-      │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no LaTeX for box
-      │
-      = it copies as \text{[unsupported formula]}
-      = help: write it with `mi` / `mitex` to copy as written, or put `// math-check: ignore` in the source to leave the page out
+warning[hook:after-publish:nasapunk.math-check: math-check]: formula cannot copy as LaTeX
+ =   ┌─ content/posts/my-post.typ:12:1
+     │
+  12 │ $x + #box(stroke: .5pt, inset: 2pt)[$y$]$, boxed.
+     │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no LaTeX for box
+     │
+ = it copies as \text{[unsupported formula]}
+ = help: write it with `mi` / `mitex` to copy as written, or put `// math-check: ignore` in the source to leave the page out
 ```
 
-The site still builds and updates, and `tola build` skips the check, so a deployment is never held up. To make a formula copy cleanly, rewrite it with `mi` / `mitex`. A post that shows such formulas on purpose, as the example post `content/posts/theme-tour/05-math.typ` does, opts out with a line of its own anywhere in the source:
+The site still builds and updates, and `tola build` skips the check, so a deployment is never held up. `math-check = false` under `[modules.nasapunk.options]` turns the check off. To make a formula copy cleanly, rewrite it with `mi` / `mitex`. A post that shows such formulas on purpose, as the example post `content/posts/theme-tour/05-math.typ` does, opts out with a line of its own anywhere in the source:
 
 ```typst
 // math-check: ignore
@@ -89,11 +85,11 @@ Information can be measured @shannon1948, and so can the cost of an algorithm @k
 
 - A citation shows as `[1]` and links to its work in the "References" list under the text; hovering it shows the work. The number in the list leads back to the first citation.
 - `#cite(<key>, form: "prose")` names the author in the sentence: "C. E. Shannon [1]".
-- Numbers start at 1 on every page. `bibliography-style` in `config.typ` sets the style for the whole site.
+- Numbers start at 1 on every page. The `bibliography-style` option sets the style for the whole site.
 - `#bibliography(full: true)`, which lists works the text does not cite, is not supported: it throws off the numbers of the pages after it.
 
 ## What a post gets by itself
 
-- **A document number**, `TN-007`, by publication order (`doc-prefix` in `config.typ`). The `Cite` button beside it copies the post as a one-line citation; the command palette also copies it as BibTeX, where a numbered post is a `@techreport` of the site.
+- **A document number**, `TN-007`, by publication order (the `doc-prefix` option). The `Cite` button beside it copies the post as a one-line citation; the command palette also copies it as BibTeX, where a numbered post is a `@techreport` of the site.
 - **Referenced by**: under its text, a post lists the posts that link to it with `xref`, `related` or a link that starts with `/`. Relative links are not counted.
 - **Figures / tables**: under the table of contents, every figure and table that has a caption. Each is reachable at `#figure-2` or `#table-1`, label or not.
