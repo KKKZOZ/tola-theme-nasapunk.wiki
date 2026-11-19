@@ -39,6 +39,7 @@ Headings are `=` for a section and `==` for a subsection; sections are numbered 
 | `series` | string | Posts with the same name form a series (see below). |
 | `part` | integer | Position in the series: numbered parts come first, in number order, then the rest by date. The numbers need not be consecutive. |
 | `draft` | bool | Drafts are not published; links to them render as plain text. |
+| `toc-depth` | integer | Deepest heading level numbered and listed in this post's table of contents, in place of the `toc-depth` option: `3` numbers `===` headings as `1.1.1`. |
 
 ## Series
 

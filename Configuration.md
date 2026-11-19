@@ -26,7 +26,7 @@ social-links = [
 | Footer links (GitHub, email, Mastodon, ...) | `social-links` (`{ label, url }`, published with `rel="me"`) |
 | Width of the text column (header, listings and posts) | `content-width` |
 | Posts per home page (older ones on `/page/2/`, `/page/3/`, …) | `posts-per-page` |
-| Heading levels in the table of contents | `toc-depth` |
+| Heading levels numbered and in the table of contents | `toc-depth` (any depth: `01`, `1.1`, `1.1.1`, ...; a post can set its own, see [Writing Posts](Writing-Posts#tola-meta-fields)) |
 | Citation style of references | `bibliography-style` (`"ieee"` by default; any numbered style Typst knows, or the path of a CSL file in the site) |
 | Posts in the RSS feed; full text or summaries | `feed-size`, `feed-full-text` |
 | Preview image for shared links: drawn (`"auto"`), your own file, or none | `social-image` (see [Preview images](#preview-images)) |
@@ -37,7 +37,7 @@ social-links = [
 | Analytics or other `<head>` additions | `head-extra` of `render-site` in `site.typ` (see [Typst-valued settings](#typst-valued-settings)) |
 | Comments or anything else at the end of each post | `post-footer-extra` of `render-site` in `site.typ` (see [End of post](#end-of-post)) |
 | The favicon, or any other file the theme publishes | `[modules.nasapunk.assets.replace]` (see [Replacing theme files](#replacing-theme-files)) |
-| Colours, day and night (pages, figures and the preview image) | `theme/templates/colors.typ` (see [Colours](#colours)) |
+| Colours, day and night (pages, figures and the preview image): change the theme's or add your own | `colors` (see [Colours](#colours)) |
 
 Rows without a table name are options under `[modules.nasapunk.options]`.
 
@@ -95,11 +95,19 @@ The theme's stylesheets, scripts, web fonts and favicon are published under `/_t
 
 ## Colours
 
-Every colour the theme uses is one entry in `theme/templates/colors.typ`: a name with its day and night values, `ink: (rgb("#222a2d"), rgb("#dde2dc"))`, or a single colour for both themes. Change a value there and the pages, the figures and the preview image all follow.
+Every colour the theme uses is one entry in [`theme/templates/colors.typ`](https://github.com/KKKZOZ/tola-theme-nasapunk/blob/main/theme/templates/colors.typ): a name with its day and night values, `ink: (rgb("#222a2d"), rgb("#dde2dc"))`, or a single colour for both themes. The `colors` option changes them from `tola.toml`, as `"#rrggbb"` for both themes or `["#day", "#night"]`:
+
+```toml
+[modules.nasapunk.options.colors]
+orange = ["#c04a1c", "#e8814f"]      # a theme colour: replaced
+sand = ["#f5e6cb", "#3d3220"]        # a new name: added for your figures
+```
+
+A theme colour's name replaces it, and the pages, the figures and the preview image all follow. A new name adds a colour for your own figures: `palette.sand` in Typst and `var(--sand)` in CSS, switched for the night theme like the theme's own.
 
 Each entry becomes a CSS custom property, `--ink`, which `theme/assets/styles/site.css` uses, and `palette.ink` in Typst for drawings. Figures, diagrams and math are inline SVG drawn in the day colours; every page maps each day value back to its night value, so a drawing follows the day / night switch without a dark version. A colour of your own in a figure keeps its value in both themes until you add it to `colors` with a night value.
 
-Colours are theme code, not options: to change them, keep the theme in your site (start from the demo site, or point `[modules.nasapunk]` at a local copy with `path = "theme"`) and edit the file there.
+The theme draws formulas in the day `ink`; on the page they take the surrounding text colour, so they stay legible at night and in inverted table headers.
 
 ## Search
 
