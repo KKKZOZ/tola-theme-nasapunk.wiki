@@ -3,7 +3,7 @@ Every page answers a few shortcuts. Four of them open one palette, a box with a 
 | Keys | Query starts with | List |
 | --- | --- | --- |
 | `Cmd + K` | nothing | Search: posts whose text matches, from the same Pagefind index as the search page |
-| `Cmd + Shift + P` | `>` | Commands: go to a page of the header, switch theme, back to top, copy a link to the page; on a post, the next and previous posts, copy its citation (a line of text, or BibTeX) and print |
+| `Cmd + Shift + P` | `>` | Commands: go to a page of the header, switch theme, back to top, copy a link to the page, copy its Typst source or a link to it (when `publish-sources` is on; see [Configuration](Configuration#files-for-agents)); on a post, the next and previous posts, copy its citation (a line of text, or BibTeX) and print |
 | `Cmd + Shift + O` | `@` | Sections: the headings of the page, and its figures and tables that have a caption; on the archive, tag and series pages, the years, tags and series |
 | `?` | `?` | Keys: the shortcuts on this page |
 

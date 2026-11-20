@@ -13,6 +13,7 @@ The repository is the demo site; the theme itself is the Tola module in `theme/`
 │   ├── site.typ          default site program: render-site()
 │   ├── config.typ        reads and checks the options
 │   ├── templates/        layouts, header and footer, listings
+│   │   ├── agents.typ    llms.txt and each page's Typst source, for AI agents
 │   │   ├── colors.typ    every colour, by day and by night
 │   │   ├── feeds.typ     RSS feed, sitemap and robots.txt
 │   │   └── social.typ    preview images for shared links: the site's and each post's

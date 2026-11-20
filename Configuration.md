@@ -34,6 +34,7 @@ social-links = [
 | Font for Chinese, Japanese and Korean text in figures | `cjk-font` (see [Fonts](#fonts)) |
 | Search on or off; search language | `search`, `search-language` (see [Search](#search)) |
 | Formula check in `tola dev` | `math-check` (see [Writing Posts](Writing-Posts#math)) |
+| Each page's Typst source published for AI agents | `publish-sources` (see [Files for agents](#files-for-agents)) |
 | Analytics or other `<head>` additions | `head-extra` of `render-site` in `site.typ` (see [Typst-valued settings](#typst-valued-settings)) |
 | Comments or anything else at the end of each post | `post-footer-extra` of `render-site` in `site.typ` (see [End of post](#end-of-post)) |
 | The favicon, or any other file the theme publishes | `[modules.nasapunk.assets.replace]` (see [Replacing theme files](#replacing-theme-files)) |
@@ -119,6 +120,22 @@ Search detects the language from each page's `lang`, which follows `[site] langu
 [modules.nasapunk.options]
 search-language = "zh"
 ```
+
+## Files for agents
+
+AI agents and other programs that read the site get two plain-text files besides the HTML, which draws formulas and figures as SVG they cannot read:
+
+- `/llms.txt`, an index of the site in the [llms.txt](https://llmstxt.org) format: every post, newest first, with its summary, date, series and tags, then the other pages. Links are absolute when `[site] origin` is set.
+- Each page's Typst source, published as written beside its HTML: `content/posts/x.typ` at `/posts/x/index.typ.txt`. Formulas stay Typst math and figures CeTZ code. Each page links to its source from `<head>` (`<link rel="alternate" type="text/plain">`), and `/llms.txt` links to the sources rather than the pages. The `.txt` extension makes hosts such as GitHub Pages serve it as text; they send an unknown `.typ` as a download.
+
+Drafts and `lab/` pages are left out of both. A source is published whole, comments included, so keep notes you don't want public out of it, or turn sources off; `/llms.txt` then links to the pages:
+
+```toml
+[modules.nasapunk.options]
+publish-sources = false
+```
+
+Files a post reads or includes (a `refs.bib`, data, a shared `.typ`) are not published with it.
 
 ## Fonts
 
