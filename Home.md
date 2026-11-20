@@ -1,17 +1,19 @@
-**NASApunk** is a blog theme for [Tola](https://github.com/tola-rs/tola-ssg): posts are written in Typst, and figures, diagrams and math render as inline SVG in the theme colours, by day and by night.
+**NASApunk** is a blog theme for [Tola](https://github.com/tola-rs/tola-ssg). You write posts in Typst; figures, diagrams and math render as inline SVG in the theme colours, by day and by night.
 
 > [!IMPORTANT]
-> NASApunk supports Tola [0.8.2](https://github.com/tola-rs/tola-ssg/releases/tag/v0.8.2) and newer only. Tola 0.8.2 turns themes into modules: the theme lives in `theme/` and is set up in your site's `tola.toml`. The last version for Tola 0.8.0 and 0.8.1 is commit [`e83ec75`](https://github.com/KKKZOZ/tola-theme-nasapunk/tree/e83ec75); this wiki no longer covers it.
+> Tola [0.8.2](https://github.com/tola-rs/tola-ssg/releases/tag/v0.8.2) or newer only. The last version for Tola 0.8.0 and 0.8.1 is commit [`e83ec75`](https://github.com/KKKZOZ/tola-theme-nasapunk/tree/e83ec75); this wiki no longer covers it.
 
-To install it, follow [Quick start](https://github.com/KKKZOZ/tola-theme-nasapunk#quick-start) in the README. This wiki covers everything after that.
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/KKKZOZ/tola-theme-nasapunk/images/fig-overview.night.png"><img src="https://raw.githubusercontent.com/wiki/KKKZOZ/tola-theme-nasapunk/images/fig-overview.png" width="747" alt="Your tola.toml, content and assets go through tola build with the nasapunk module; out come pages, listings, feed and sitemap, a search index, files for agents and preview cards"></picture>
+
+You edit the files on the left. The theme is a Tola module that `tola update nasapunk` replaces, so your files are never touched. To install it, follow [Quick start](https://github.com/KKKZOZ/tola-theme-nasapunk#quick-start) in the README.
 
 | Page | What it covers |
 | --- | --- |
-| [Configuration](Configuration) | The theme's options in `tola.toml`, Typst-valued settings, colours, fonts, search |
-| [Writing Posts](Writing-Posts) | Post files and URLs, `tola-meta` fields, series, drafts, math |
-| [Components](Components) | Callouts, terms, images, cross-post links, diagrams, CeTZ figures and LaTeX math |
-| [Keyboard Shortcuts](Keyboard-Shortcuts) | The search, command and section palette, and how to change it |
-| [Deployment](Deployment) | GitHub Pages and other static hosts, sub-path sites |
-| [Project Structure](Project-Structure) | What each file and folder in the theme does |
+| [Configuration](Configuration) | Options in `tola.toml`, `site.typ`, colours, search, fonts, files for agents |
+| [Writing Posts](Writing-Posts) | Files and URLs, `tola-meta` fields, series, math, references |
+| [Components](Components) | Callouts, folds, columns, terms, diagrams, CeTZ figures |
+| [Keyboard Shortcuts](Keyboard-Shortcuts) | The search, command and section palette |
+| [Deployment](Deployment) | GitHub Pages and other hosts, sub-path sites |
+| [Project Structure](Project-Structure) | What each file and folder does |
 
 The [live demo](https://kkkzoz.github.io/tola-theme-nasapunk/) doubles as a tutorial: each post in the [Theme Tour](https://kkkzoz.github.io/tola-theme-nasapunk/series/) shows the Typst source of every example above what it renders.

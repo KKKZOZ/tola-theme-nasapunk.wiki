@@ -1,6 +1,8 @@
-Components are Typst functions the theme exports from `@tola-modules/nasapunk:0.0.0` (the alias your `tola.toml` gives the theme; `nasapunk` in these examples). Import the ones a post uses at its top. Their source is in the theme's `utils/`, grouped as below.
+Components are Typst functions the theme exports from `@tola-modules/nasapunk:0.0.0` (`nasapunk` is the alias your `tola.toml` gives the theme). Import the ones a post uses at its top.
 
-| Source | Provides |
+<img src="https://raw.githubusercontent.com/KKKZOZ/tola-theme-nasapunk/main/docs/features/callouts.png" width="560" alt="Four callouts at night: note, info, caution, and a custom title">
+
+| Source (theme `utils/`) | Provides |
 | --- | --- |
 | `utils/ui.typ` | `callout`, `hint`, `fold`, `term`, `img`, `gallery`, `cols`, `xref`, `related`, `demo` |
 | `utils/diagram.typ` | `flow`, `flows`, `n`, `diagram`, `node`, `edge`, `note`, `divider`, `timeline` |
@@ -20,7 +22,7 @@ See #xref("03-cetz-figures") for a full CeTZ example.
 
 ## Folds
 
-`fold` shuts a panel under its title, for an answer, a long listing or a detail most readers skip. Clicking the title opens it. `title` defaults to `Details`; `open: true` starts it unfolded.
+`fold` hides a panel under a title the reader clicks to open: an answer, a long listing. `title` defaults to `Details`; `open: true` starts it open.
 
 ```typst
 #import "@tola-modules/nasapunk:0.0.0": fold
@@ -34,7 +36,7 @@ See #xref("03-cetz-figures") for a full CeTZ example.
 
 ## Columns
 
-`cols` sets blocks side by side, such as two versions of the same code, and stacks them on screens 600px wide or less. Write each block as a trailing `[...]`.
+`cols` sets blocks side by side, such as two versions of the same code; on screens 600px wide or less they stack. Each block is a trailing `[...]`.
 
 ````typst
 #import "@tola-modules/nasapunk:0.0.0": cols
@@ -54,13 +56,13 @@ See #xref("03-cetz-figures") for a full CeTZ example.
 #cols(columns: 2)[A][B][C][D]
 ````
 
-- `labels` puts one label above each block, in order; `none` in its place leaves that block unlabelled. A different number of labels and blocks fails the build.
-- `columns` is how many blocks fit in a row; by default every block shares one row.
-- For images, use `gallery`, which is a numbered figure with a caption.
+- `labels`: one per block, in order; `none` leaves a block unlabelled. A count that doesn't match fails the build.
+- `columns`: blocks per row; by default all share one row.
+- For images, use `gallery`, a numbered figure with a caption.
 
 ## Terms
 
-`term` explains a word the reader may not know. Give the definition where the word first appears; the word gets a dotted underline, hovering it previews the definition, and the post ends with a "Terms" list after its notes. On touch screens the word links to that list.
+`term` explains a word where it first appears: the word gets a dotted underline, hovering previews the definition, and the post ends with a "Terms" list. On touch screens the word links to that list.
 
 ```typst
 #import "@tola-modules/nasapunk:0.0.0": term
@@ -76,12 +78,14 @@ Later, #term("InfiniBand") alone links to the same entry.
 )[Measurements a spacecraft sends home.]
 ```
 
-- `image` shows a site-absolute picture above the definition; `credit` adds an attribution under it, as CC BY and similar licences ask.
-- A term used without a definition anywhere on the page, or defined twice, fails the build.
+- `image`: a site-absolute picture above the definition; `credit`: an attribution under it.
+- A term never defined on the page, or defined twice, fails the build.
 
 ## Examples with source
 
-Each Theme Tour post on the live demo shows the Typst source of every example, then what it renders. The source of each post is in `content/posts/`.
+Each Theme Tour post on the live demo shows the Typst source of every example, then what it renders.
+
+<img src="https://raw.githubusercontent.com/KKKZOZ/tola-theme-nasapunk/main/docs/features/figures.png" width="560" alt="A CeTZ figure from Tour 03">
 
 | Topic | Post | Source |
 | --- | --- | --- |
@@ -93,7 +97,7 @@ Each Theme Tour post on the live demo shows the Typst source of every example, t
 
 ## Showing source in your own posts
 
-`demo` is what the tour uses: it prints a raw block as source, then evaluates the same text below it, so the two cannot drift apart.
+`demo`, which the tour uses, prints a raw block as source and then evaluates it, so the two cannot drift apart.
 
 ````typst
 #import "@tola-modules/nasapunk:0.0.0": callout, demo
@@ -105,4 +109,5 @@ Each Theme Tour post on the live demo shows the Typst source of every example, t
 ```)
 ````
 
-`#import` lines inside the source are shown but not run, because evaluated code cannot read files; pass the names they bring in through `scope`. `fold: true` puts the output first and folds the source under it, for long drawings.
+- `#import` lines in the source are shown, not run (evaluated code cannot read files): pass the names through `scope`.
+- `fold: true` shows the output first, with the source folded under it, for long drawings.
