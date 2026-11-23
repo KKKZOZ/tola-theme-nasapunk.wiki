@@ -142,7 +142,15 @@ Drafts and `lab/` pages are left out. A source is published whole, comments incl
 publish-sources = false
 ```
 
-Files a post reads or includes (a `refs.bib`, data, a shared `.typ`) are not published with it.
+The `.typ` files a page imports or includes from the site (`#import "/figures/x.typ" as fig`), and the files those import, are appended to its source, each under a header comment with its path:
+
+```typst
+// ========================================================================
+// /figures/x.typ
+// ========================================================================
+```
+
+Packages (the theme, `@preview/…`) are left out, and so are files a page only reads, such as a `refs.bib` or data.
 
 ## Fonts
 
