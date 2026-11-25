@@ -4,7 +4,7 @@ Components are Typst functions the theme exports from `@tola-modules/nasapunk:0.
 
 | Source (theme `utils/`) | Provides |
 | --- | --- |
-| `utils/ui.typ` | `callout`, `hint`, `fold`, `term`, `img`, `gallery`, `cols`, `xref`, `related`, `demo` |
+| `utils/ui.typ` | `callout`, `hint`, `fold`, `qa`, `term`, `img`, `gallery`, `cols`, `xref`, `related`, `demo` |
 | `utils/diagram.typ` | `flow`, `flows`, `n`, `diagram`, `node`, `edge`, `note`, `divider`, `timeline` |
 | `utils/cetz.typ` | `cetz`, CeTZ that renders to inline SVG in HTML export |
 | `utils/mitex.typ` | MiTeX's `mi` / `mitex` for LaTeX formulas, which copy as the LaTeX you wrote (Typst's own math copies as equivalent LaTeX) |
@@ -31,6 +31,22 @@ See #xref("03-cetz-figures") for a full CeTZ example.
 
 #fold(title: [Full config], open: true)[
   ...
+]
+```
+
+## Questions and answers
+
+`qa` sets one question with its answer folded under it, for the questions a reader is likely to ask after a section. The question sits on a warm tint, the answer under it on the page, framed by an orange rule on the left; a click on the question opens it. Blocks on a page are tagged Q01, Q02, ... in order, and blocks that follow each other join into one frame. `open: true` starts the answer open; `tag` replaces the number with your own label.
+
+```typst
+#import "@tola-modules/nasapunk:0.0.0": qa
+
+#qa[Does `tola dev` rebuild the whole site on every save?][
+  No. It rebuilds the pages that depend on the changed file.
+]
+
+#qa(open: true)[Why does a broken anchor fail the build?][
+  A link to a missing section only shows up when a reader clicks it.
 ]
 ```
 
@@ -89,7 +105,7 @@ Each Theme Tour post on the live demo shows the Typst source of every example, t
 
 | Topic | Post | Source |
 | --- | --- | --- |
-| Callouts, hints, folds, footnotes, terms, series | [Tour 01](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/01-callouts/) | `content/posts/theme-tour/01-callouts.typ` |
+| Callouts, hints, folds, questions and answers, footnotes, terms, series | [Tour 01](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/01-callouts/) | `content/posts/theme-tour/01-callouts.typ` |
 | `flow`, `flows`, `diagram` with routed edges and notes, `timeline`, with signatures | [Tour 02](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/02-diagrams/) | `content/posts/theme-tour/02-diagrams.typ` |
 | Complete CeTZ figures, and every figure helper with its signature | [Tour 03](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/03-cetz-figures/) | `content/posts/theme-tour/03-cetz-figures.typ` |
 | Typography, lists, callouts, hints, columns, links, images, tables | [Tour 04](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/04-style-reference/) | `content/posts/theme-tour/04-style-reference.typ` |

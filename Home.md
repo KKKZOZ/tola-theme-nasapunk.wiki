@@ -11,7 +11,7 @@ You edit the files on the left. The theme is a Tola module that `tola update nas
 | --- | --- |
 | [Configuration](Configuration) | Options in `tola.toml`, `site.typ`, colours, search, fonts, files for agents |
 | [Writing Posts](Writing-Posts) | Files and URLs, `tola-meta` fields, series, math, references |
-| [Components](Components) | Callouts, folds, columns, terms, diagrams, CeTZ figures |
+| [Components](Components) | Callouts, folds, Q&A, columns, terms, diagrams, CeTZ figures |
 | [Keyboard Shortcuts](Keyboard-Shortcuts) | The search, command and section palette |
 | [Deployment](Deployment) | GitHub Pages and other hosts, sub-path sites |
 | [Project Structure](Project-Structure) | What each file and folder does |
