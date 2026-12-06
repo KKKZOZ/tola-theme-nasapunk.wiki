@@ -99,7 +99,7 @@ Repeated sampling raises coverage (#link("https://arxiv.org/abs/2407.21787")[arX
 A link without text reads "arXiv 2203.15556": https://arxiv.org/abs/2203.15556
 ```
 
-- The link keeps its text, gets a dotted underline like a term, and previews the paper on hover: title, authors, year and abstract. It leads to the paper's entry under "References" after the text; the entry links to arXiv, and its ↩ back to the first citation.
+- The link keeps its text, gets a dotted underline like a term, and previews the paper on hover: title, authors, year and the first lines of the abstract. A click on the abstract, or on Full abstract under it, opens it in full in a wider popover. It leads to the paper's entry under "References" after the text; the entry links to arXiv, and its ↩ back to the first citation.
 - `/abs/`, `/pdf/` and `/html/` links all count, with or without a version (`v2`).
 - Papers are listed in the order they are first cited. A page that also has a `#bibliography` titles this list "arXiv papers".
 - Before each build the `arxiv` hook reads `content/**/*.typ` for such links and keeps the papers' metadata in `data/arxiv.json` in the site. It asks the arXiv API only for papers not in the file yet, so most builds make no request. Commit the file: builds without network still show the papers it holds.
