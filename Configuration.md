@@ -29,6 +29,7 @@ Rows without a table name are options under `[modules.nasapunk.options]`.
 | Posts per home page (then `/page/2/`, …) | `posts-per-page` |
 | Heading levels numbered and in the table of contents | `toc-depth`; a post can set its own ([Writing Posts](Writing-Posts#tola-meta-fields)) |
 | Citation style | `bibliography-style`: `"ieee"`, any numbered style Typst knows, or a CSL file in the site |
+| Hover previews and a References list for links to arXiv papers | `arxiv`, off by default ([Writing Posts](Writing-Posts#arxiv-papers)) |
 | RSS feed: how many posts, full text or summaries | `feed-size`, `feed-full-text` |
 | Link preview image | `social-image` ([Preview images](#preview-images)) |
 | Code colours, day and night | `code-theme`, `code-dark-theme` (any `@tola/code` theme) |

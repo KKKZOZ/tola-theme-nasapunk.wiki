@@ -90,6 +90,22 @@ Information can be measured @shannon1948, and so can the cost of an algorithm @k
 - Numbers restart on every page. `bibliography-style` sets the style for the site.
 - `#bibliography(full: true)` is not supported: it throws off the numbers of the pages after it.
 
+### arXiv papers
+
+With `arxiv = true` under `[modules.nasapunk.options]`, a plain link to an arXiv paper needs no `.bib`:
+
+```typst
+Repeated sampling raises coverage (#link("https://arxiv.org/abs/2407.21787")[arXiv 2407.21787]).
+A link without text reads "arXiv 2203.15556": https://arxiv.org/abs/2203.15556
+```
+
+- The link keeps its text, gets a dotted underline like a term, and previews the paper on hover: title, authors, year and abstract. It leads to the paper's entry under "References" after the text; the entry links to arXiv, and its ↩ back to the first citation.
+- `/abs/`, `/pdf/` and `/html/` links all count, with or without a version (`v2`).
+- Papers are listed in the order they are first cited. A page that also has a `#bibliography` titles this list "arXiv papers".
+- Before each build the `arxiv` hook reads `content/**/*.typ` for such links and keeps the papers' metadata in `data/arxiv.json` in the site. It asks the arXiv API only for papers not in the file yet, so most builds make no request. Commit the file: builds without network still show the papers it holds.
+- A paper the hook could not fetch (no network, a mistyped id) stays a plain link; the hook warns, and the build goes on.
+- Links in files outside `content/`, such as figure files, are not read and stay plain links.
+
 ## What a post gets by itself
 
 - **A document number**, `TN-007`, in publication order (`doc-prefix`). `Cite` beside it copies a one-line citation; the palette also copies BibTeX (a `@techreport` of the site).
