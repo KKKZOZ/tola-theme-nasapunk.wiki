@@ -32,7 +32,7 @@ Rows without a table name are options under `[modules.nasapunk.options]`.
 | Hover previews and a References list for links to arXiv papers | `arxiv`, off by default ([Writing Posts](Writing-Posts#arxiv-papers)) |
 | RSS feed: how many posts, full text or summaries | `feed-size`, `feed-full-text` |
 | Link preview image | `social-image` ([Preview images](#preview-images)) |
-| Code colours, day and night | `code-theme`, `code-dark-theme` (any `@tola/code` theme) |
+| Code colours, day and night | `code-theme`, `code-dark-theme`: `"nasapunk"` (default) or any `@tola/code` theme ([Colours](#colours)) |
 | Font for CJK text in figures | `cjk-font` ([Fonts](#fonts)) |
 | Search; its language | `search`, `search-language` ([Search](#search)) |
 | Formula check in `tola dev` | `math-check` ([Writing Posts](Writing-Posts#math)) |
@@ -108,7 +108,8 @@ orange = ["#c04a1c", "#e8814f"]      # a theme colour: replaced
 sand = ["#f5e6cb", "#3d3220"]        # a new name: added for your figures
 ```
 
-- A theme colour you replace changes everywhere: pages, figures, preview images.
+- A theme colour you replace changes everywhere: pages, code, figures, preview images.
+- Code is coloured from the same list: `emphasis` for keywords, `blue` for functions and keys, `warning` for strings, `success` for numbers and types, `muted` for comments. For the colours used before, set `code-theme = "auto"` and `code-dark-theme = "github-dark"`.
 - A new name is `palette.sand` in Typst and `var(--sand)` in CSS, and switches at night like the theme's own.
 - Figures are drawn in day colours; each page maps every day value to its night value, so one drawing serves both themes. A colour not in `colors` keeps its value at night.
 - Formulas take the colour of the text around them.

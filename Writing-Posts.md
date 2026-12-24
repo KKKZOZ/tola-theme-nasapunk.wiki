@@ -38,8 +38,8 @@
 | `title` | string | Required. |
 | `date` | `"YYYY-MM-DD"` | Without one, the file is published but not listed. |
 | `updated` | `"YYYY-MM-DD"` | Last revision: shown as Revised; the sitemap and feed use it. |
-| `summary` | string | Post list, search results, link previews. |
-| `tags` | string or array | Chips under the title; collected on `/tags/`. |
+| `summary` | string | Post list (three lines at most), search results, link previews. |
+| `tags` | string or array | Chips under the title; collected on `/tags/`, whose directory folds the tags with a single post when there are more than nine. |
 | `series` | string | Posts with the same name form a [series](#series). |
 | `part` | integer | Order in the series: numbered parts first, then the rest by date. Gaps are fine. |
 | `toc-depth` | integer | Deepest heading level numbered and listed, for this post: `3` numbers `===` as `1.1.1`. |
