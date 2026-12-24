@@ -50,7 +50,7 @@
 ## Series
 
 - Posts that share a `series` name form one; `/series/` lists them all.
-- Each part gets a box under its title: part n of m, the parts before and after, the full list. It appears once a series has two parts.
+- Each part gets a box under its title: part n of m, a track lit up to it, the parts before and after, the full list. It appears once a series has two parts, and the home page then names the series beside the date. Each series has its own [colour](Configuration#colours).
 - Parts run oldest first unless numbered with `part`.
 - A leading tag such as `[Tour 01]` is dropped from titles in the box and on `/series/`.
 

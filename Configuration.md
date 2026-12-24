@@ -110,6 +110,7 @@ sand = ["#f5e6cb", "#3d3220"]        # a new name: added for your figures
 
 - A theme colour you replace changes everywhere: pages, code, figures, preview images.
 - Code is coloured from the same list: `emphasis` for keywords, `blue` for functions and keys, `warning` for strings, `success` for numbers and types, `muted` for comments. For the colours used before, set `code-theme = "auto"` and `code-dark-theme = "github-dark"`.
+- Each series has a colour, shown on its card, in the series box of its posts and beside them on the home page: `series-1` to `series-5`, taken in turn by the date of the series' first post. They are used for blocks, never for text. With `recent-posts` set, only the posts built count, so colours can differ from the full site.
 - A new name is `palette.sand` in Typst and `var(--sand)` in CSS, and switches at night like the theme's own.
 - Figures are drawn in day colours; each page maps every day value to its night value, so one drawing serves both themes. A colour not in `colors` keeps its value at night.
 - Formulas take the colour of the text around them.
