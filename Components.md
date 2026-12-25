@@ -4,7 +4,7 @@ Components are Typst functions the theme exports from `@tola-modules/nasapunk:0.
 
 | Source (theme `utils/`) | Provides |
 | --- | --- |
-| `utils/ui.typ` | `callout`, `hint`, `fold`, `qa`, `term`, `img`, `gallery`, `cols`, `xref`, `related`, `demo` |
+| `utils/ui.typ` | `callout`, `hint`, `fold`, `qa`, `term`, `symbols`, `img`, `gallery`, `cols`, `xref`, `related`, `demo` |
 | `utils/diagram.typ` | `flow`, `flows`, `n`, `diagram`, `node`, `edge`, `note`, `divider`, `timeline` |
 | `utils/cetz.typ` | `cetz`, CeTZ that renders to inline SVG in HTML export |
 | `utils/mitex.typ` | MiTeX's `mi` / `mitex` for LaTeX formulas, which copy as the LaTeX you wrote (Typst's own math copies as equivalent LaTeX) |
@@ -96,6 +96,7 @@ Later, #term("InfiniBand") alone links to the same entry.
 
 - `image`: a site-absolute picture above the definition; `credit`: an attribution under it.
 - A term never defined on the page, or defined twice, fails the build.
+- For the symbols in formulas, use `symbols` ([Writing Posts](Writing-Posts#explaining-symbols)).
 
 ## Examples with source
 
@@ -109,7 +110,8 @@ Each Theme Tour post on the live demo shows the Typst source of every example, t
 | `flow`, `flows`, `diagram` with routed edges and notes, `timeline`, with signatures | [Tour 02](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/02-diagrams/) | `content/posts/theme-tour/02-diagrams.typ` |
 | Complete CeTZ figures, and every figure helper with its signature | [Tour 03](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/03-cetz-figures/) | `content/posts/theme-tour/03-cetz-figures.typ` |
 | Typography, lists, callouts, hints, columns, links, images, tables | [Tour 04](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/04-style-reference/) | `content/posts/theme-tour/04-style-reference.typ` |
-| Math, `mi` / `mitex`, copying as LaTeX | [Tour 05](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/05-math/) | `content/posts/theme-tour/05-math.typ` |
+| Math, `mi` / `mitex`, copying as LaTeX, explaining symbols | [Tour 05](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/05-math/) | `content/posts/theme-tour/05-math.typ` |
+| Notes on a paper, the Papers page | [Tour 07](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/07-paper-notes/) | `content/posts/theme-tour/07-paper-notes.typ` |
 
 ## Showing source in your own posts
 

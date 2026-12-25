@@ -23,13 +23,13 @@ Rows without a table name are options under `[modules.nasapunk.options]`.
 | Sub-path, e.g. `/blog/` | `[site]` → `base-path` ([Deployment](Deployment)) |
 | Document numbers (`TN` → `TN-001`) | `doc-prefix` |
 | Orange code by the site title | `mission` |
-| Header links | `nav`: `{ label, output }`; `content/projects.typ` publishes at `"projects/index.html"` |
+| Header links | `nav`: `{ label, output }`; `content/projects.typ` publishes at `"projects/index.html"`. Papers shows only on a site that has some ([Writing Posts](Writing-Posts#papers)) |
 | Footer links | `social-links`: `{ label, url }`, published with `rel="me"` |
 | Width of the text column | `content-width` |
 | Posts per home page (then `/page/2/`, …) | `posts-per-page` |
 | Heading levels numbered and in the table of contents | `toc-depth`; a post can set its own ([Writing Posts](Writing-Posts#tola-meta-fields)) |
 | Citation style | `bibliography-style`: `"ieee"`, any numbered style Typst knows, or a CSL file in the site |
-| Hover previews and a References list for links to arXiv papers | `arxiv`, off by default ([Writing Posts](Writing-Posts#arxiv-papers)) |
+| Details of arXiv papers, for links to them and for posts about them | `arxiv`, off by default ([Writing Posts](Writing-Posts#arxiv-papers)) |
 | RSS feed: how many posts, full text or summaries | `feed-size`, `feed-full-text` |
 | Link preview image | `social-image` ([Preview images](#preview-images)) |
 | Code colours, day and night | `code-theme`, `code-dark-theme`: `"nasapunk"` (default) or any `@tola/code` theme ([Colours](#colours)) |
