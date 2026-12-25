@@ -111,7 +111,7 @@ Each Theme Tour post on the live demo shows the Typst source of every example, t
 | Complete CeTZ figures, and every figure helper with its signature | [Tour 03](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/03-cetz-figures/) | `content/posts/theme-tour/03-cetz-figures.typ` |
 | Typography, lists, callouts, hints, columns, links, images, tables | [Tour 04](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/04-style-reference/) | `content/posts/theme-tour/04-style-reference.typ` |
 | Math, `mi` / `mitex`, copying as LaTeX, explaining symbols | [Tour 05](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/05-math/) | `content/posts/theme-tour/05-math.typ` |
-| Notes on a paper, the Papers page | [Tour 07](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/07-paper-notes/) | `content/posts/theme-tour/07-paper-notes.typ` |
+| Notes on a paper, the Reading page | [Tour 07](https://kkkzoz.github.io/tola-theme-nasapunk/posts/theme-tour/07-paper-notes/) | `content/posts/theme-tour/07-paper-notes.typ` |
 
 ## Showing source in your own posts
 

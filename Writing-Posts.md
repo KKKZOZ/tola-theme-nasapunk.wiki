@@ -144,7 +144,7 @@ paper: (                                             // not on arXiv
 
 - The fields are `arxiv`, `title`, `authors`, `year`, `venue` and `url`, all optional. The title defaults to the post's; the others replace what arXiv says.
 - With `arxiv = true`, the [`arxiv` hook](#arxiv-papers) fetches the details of an id. Without it, only what you write shows.
-- `/papers/` lists every paper the posts are about or link to on arXiv, by year, with the notes on each and the posts that cite it. The page and its header link appear once a post has a `paper`, or `arxiv` is on; a site with its own `nav` adds `{ label = "Papers", output = "papers/index.html" }`.
+- `/reading/` lists every paper the posts are about or link to on arXiv, by year, with the notes on each and the posts that cite it. The page and its header link appear once a post has a `paper`, or `arxiv` is on; a site with its own `nav` adds `{ label = "Reading", output = "reading/index.html" }`.
 - The notes on an arXiv paper list the posts that cite the paper under "Referenced by".
 
 ## What a post gets by itself

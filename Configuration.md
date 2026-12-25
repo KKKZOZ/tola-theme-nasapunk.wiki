@@ -23,7 +23,7 @@ Rows without a table name are options under `[modules.nasapunk.options]`.
 | Sub-path, e.g. `/blog/` | `[site]` → `base-path` ([Deployment](Deployment)) |
 | Document numbers (`TN` → `TN-001`) | `doc-prefix` |
 | Orange code by the site title | `mission` |
-| Header links | `nav`: `{ label, output }`; `content/projects.typ` publishes at `"projects/index.html"`. Papers shows only on a site that has some ([Writing Posts](Writing-Posts#papers)) |
+| Header links | `nav`: `{ label, output }`; `content/projects.typ` publishes at `"projects/index.html"`. Reading shows only on a site that has papers to list ([Writing Posts](Writing-Posts#papers)) |
 | Footer links | `social-links`: `{ label, url }`, published with `rel="me"` |
 | Width of the text column | `content-width` |
 | Posts per home page (then `/page/2/`, …) | `posts-per-page` |
